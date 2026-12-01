@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Мебельный салон</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 20px auto; padding: 0 15px; background: #f4f4f9; }
+    .card, .box3d { background: #fff; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    #canvas3d { width: 100%; height: 300px; border-radius: 6px; overflow: hidden; cursor: grab; touch-action: none; }
+    .colors button { margin-right: 6px; margin-top: 10px; }
+    .card img { max-width: 100%; max-height: 200px; border-radius: 6px; display: block; margin-bottom: 10px; }
+    .calc-box { background: #eef2ff; padding: 10px; border-radius: 6px; margin-top: 10px; }
+    input, select, button { padding: 8px; margin: 5px 0; font-size: 14px; }
+    button { background: #2563eb; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    button.del { background: #dc2626; margin-left: 10px; }
+    .admin { background: #fff; padding: 15px; border: 2px dashed #ccc; border-radius: 8px; margin-top: 30px; }
+  </style>
+</head>
+<body>
+
+  <h1>3D Мебельный салон</h1>
+
+  <div class="box3d">
+    <h3>3D-конструктор стола (крутите мышкой или пальцем)</h3>
+    <div id="canvas3d"></div>
+    <div class="colors">
+      <b>Цвет столешницы:</b>
+      <button onclick="setTableColor(0xc19a6b)" style="background:#c19a6b;">Дуб</button>
+      <button onclick="setTableColor(0x3e2723)" style="background:#3e2723;">Венге</button>
+      <button onclick="setTableColor(0xf5f5f5)" style="background:#f5f5f5; color:#000; border:1px solid #ccc;">Белый</button>
+      <button onclick="setTableColor(0x1e40af)" style="background:#1e40af;">Синий</button>
+    </div>
+  </div>
+
+  <h2>Каталог мебели</h2>
+  <div id="catalog">Загрузка...</div>
+
+  <div class="admin">
+    <h2>Админ-панель (Добавить мебель)</h2>
+    <input type="password" id="adminPass" placeholder="Пароль (123)"><br>
+    <input type="text" id="itemName" placeholder="Название (например, Шкаф Купе)"><br>
+    <input type="number" id="itemPrice" placeholder="Цена за 1 метр (руб)"><br>
+    <label>Фото мебели: <input type="file" id="itemImg" accept="image/*"></label><br>
+    <button onclick="addItem()">Добавить на сайт</button>
+  </div>
+
+  <script src="three.min.js"></script>
+<script src="GLTFLoader.js"></script>
+  <script src="scenes3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
